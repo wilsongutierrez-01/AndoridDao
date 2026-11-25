@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class DBContext extends SQLiteOpenHelper {
     private static final String DB_NAME = "user.db";
-    private static final int DB_VERSION = 3;
+    private static final int DB_VERSION = 1;
 
     private static DBContext instance;
 

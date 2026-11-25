@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -37,29 +38,38 @@ public class UserFormActivity extends AppCompatActivity
         edtCorreo = findViewById(R.id.edtCorreo);
 
         btnAddUser = findViewById(R.id.btnGuardar);
-        UserDao userDao = new UserDao(this);
 
-        btnAddUser.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                userDao.Insert(new User(
-                        edtNombre.getText().toString(),
-                        edtApellido.getText().toString(),
-                        edtTelefono.getText().toString(),
-                        edtCorreo.getText().toString(),
-                        0
-                ));
-                Intent intent = new Intent(UserFormActivity.this, MainActivity.class);
-                startActivity(intent);
-            }
-        });
+        btnAddUser.setOnClickListener(this::saveUser);
+
         btnBackToHome = findViewById(R.id.btnBackToHome);
         btnBackToHome.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(UserFormActivity.this, UserFormActivity.class);
+                Intent intent = new Intent(UserFormActivity.this, MainActivity.class);
                 startActivity(intent);
             }
         });
+    }
+
+    private void saveUser(View v) {
+        UserDao userDao = new UserDao(this);
+        String nombre = edtNombre.getText().toString().trim();
+        String apellido = edtApellido.getText().toString().trim();
+
+        if (nombre.isEmpty() || apellido.isEmpty()) {
+            Toast.makeText(this, "Nombre y apellido son obligatorios", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        userDao.Insert(new User(
+                nombre,
+                apellido,
+                edtTelefono.getText().toString().trim(),
+                edtCorreo.getText().toString().trim(),
+                0
+        ));
+
+        startActivity(new Intent(this, MainActivity.class));
+        finish();
     }
 }
