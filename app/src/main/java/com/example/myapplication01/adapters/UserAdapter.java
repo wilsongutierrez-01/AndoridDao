@@ -1,6 +1,7 @@
 package com.example.myapplication01.adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,6 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.example.myapplication01.R;
+import com.example.myapplication01.UserFormActivity;
 import com.example.myapplication01.dao.UserDao;
 import com.example.myapplication01.model.User;
 
@@ -47,6 +49,7 @@ public class UserAdapter extends ArrayAdapter<User> {
         TextView txtTelefono =  (TextView) view.findViewById(R.id.txtTelefono);
         TextView txtCorreo = (TextView) view.findViewById(R.id.txtCorreo);
         ImageButton btnDelete = (ImageButton) view.findViewById(R.id.btnDeleteUser);
+        ImageButton btnEdit = (ImageButton) view.findViewById(R.id.btnEditUser);
 
         txtId.setText(Integer.toString(user.getId()));
         txtNombre.setText(user.getNombre());
@@ -64,6 +67,17 @@ public class UserAdapter extends ArrayAdapter<User> {
                 notifyDataSetChanged();
             }
         });
+
+            btnEdit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(mUserContext, UserFormActivity.class);
+                intent.putExtra("user", user);
+                mUserContext.startActivity(intent);
+            }
+        });
+
+
         return view;
     }
 }

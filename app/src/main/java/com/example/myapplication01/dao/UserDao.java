@@ -42,7 +42,7 @@ public class UserDao {
     {
         SQLiteDatabase db = ctx.getWritableDatabase();
         int rows = db.delete(
-                "user",
+                "users",
                 "id = ?",
                 new String[]{String.valueOf(id)}
         );
@@ -56,6 +56,18 @@ public class UserDao {
         db.insertOrThrow("users", null, values);
     }
 
+    public boolean Update(User user)
+    {
+        SQLiteDatabase db = ctx.getWritableDatabase();
+        ContentValues values = buildContentValues(user);
+        int rows = db.update(
+                "users",
+                values,
+                "id = ?",
+                new String[]{String.valueOf(user.getId())}
+        );
+        return rows > 0;
+    }
 
     private ContentValues buildContentValues(User user) {
         ContentValues values = new ContentValues();

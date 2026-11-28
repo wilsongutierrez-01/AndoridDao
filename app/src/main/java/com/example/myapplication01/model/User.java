@@ -1,11 +1,5 @@
 package com.example.myapplication01.model;
 
-//Id
-//Nombre
-//Apellido
-// Telefono
-//Correo
-
 import java.io.Serializable;
 
 public class User implements Serializable {
