@@ -36,24 +36,19 @@ public class UserFormActivity extends AppCompatActivity
             return insets;
         });
         userDao = new UserDao(this);
+
         edtNombre = findViewById(R.id.edtNombre);
         edtApellido = findViewById(R.id.edtApellido);
         edtTelefono = findViewById(R.id.edtTelefono);
         edtCorreo = findViewById(R.id.edtCorreo);
-
+        txtFormTitle = findViewById(R.id.txtFormTitle);
         btnAddUser = findViewById(R.id.btnGuardar);
+        btnBackToHome = findViewById(R.id.btnBackToHome);
 
-        btnAddUser.setOnClickListener(this::saveUser);
         loadUserDataIfEditing();
 
-        btnBackToHome = findViewById(R.id.btnBackToHome);
-        btnBackToHome.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(UserFormActivity.this, MainActivity.class);
-                startActivity(intent);
-            }
-        });
+        btnAddUser.setOnClickListener(this::saveUser);
+        btnBackToHome.setOnClickListener(this::navigateToHome);
     }
 /*
     private void saveUser(View v) {
@@ -80,6 +75,10 @@ public class UserFormActivity extends AppCompatActivity
     */
 
     private void saveUser(View v) {
+        edtNombre = findViewById(R.id.edtNombre);
+        edtApellido = findViewById(R.id.edtApellido);
+        edtTelefono = findViewById(R.id.edtTelefono);
+        edtCorreo = findViewById(R.id.edtCorreo);
         String nombre = edtNombre.getText().toString().trim();
         String apellido = edtApellido.getText().toString().trim();
         String telefono = edtTelefono.getText().toString().trim();
@@ -131,7 +130,7 @@ public class UserFormActivity extends AppCompatActivity
 
     private void navigateToHome(View v) {
         Intent intent = new Intent(this, MainActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        //intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         startActivity(intent);
         finish();
     }
